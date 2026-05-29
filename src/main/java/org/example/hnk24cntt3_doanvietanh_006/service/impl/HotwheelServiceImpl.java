@@ -61,9 +61,7 @@ public class HotwheelServiceImpl implements HotwheelService {
         if (requestDTO.getYear() != null) {
             hotwheel.setYear(requestDTO.getYear());
         }
-        if (requestDTO.getCondition() != null) {
-            hotwheel.setCondition(Conditions.valueOf(requestDTO.getCondition()));
-        }
+
         Hotwheel updatedHotwheel = hotwheelRepository.save(hotwheel);
         return mapToDTO(updatedHotwheel);
 
@@ -73,7 +71,7 @@ public class HotwheelServiceImpl implements HotwheelService {
     public void deleteHotwheel(Long id) {
         Hotwheel hotwheel = hotwheelRepository.findByIdAndIsDeletedFalse(id)
                 .orElseThrow(() -> new RuntimeException("Hotwheel not found"));
-        hotwheel.setDeleted(true);
+        hotwheel.setIsDeleted(true);
         hotwheelRepository.save(hotwheel);
     }
 }
